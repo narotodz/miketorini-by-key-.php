@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدفع عبر BaridiMob</title>
+
+    <style>
+        body {
+            background: #111;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 40px auto;
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px #000;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff4747;
+            margin-bottom: 25px;
+        }
+
+        .box {
+            background: #222;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+        }
+
+        .rip-number {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        button.copy-btn {
+            width: 100%;
+            padding: 10px;
+            background: #ff4747;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .steps li {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        input[type="file"] {
+            background: #222;
+            padding: 10px;
+            border-radius: 8px;
+            width: 100%;
+            border: 1px solid #333;
+            margin-bottom: 12px;
+            color: #aaa;
+        }
+
+        .send-btn {
+            width: 100%;
+            padding: 12px;
+            background: #0099ff;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .send-btn:hover {
+            background: #0077cc;
+        }
+    </style>
+
+    <script>
+        function copyRIP() {
+            const rip = "00799999001369337954";
+            navigator.clipboard.writeText(rip);
+            alert("تم نسخ رقم RIP!");
+        }
+
+        function goThankYou() {
+            window.location.href = "index3.html";
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>الدفع عبر BaridiMob</h2>
+
+        <!-- صندوق معلومات الدفع -->
+        <div class="box">
+            <div class="rip-number" id="rip">
+                0079 9999 0013 6933 7954
+            </div>
+
+            <button class="copy-btn" onclick="copyRIP()">نسخ رقم RIP</button>
+        </div>
+
+        <!-- خطوات الدفع -->
+        <div class="box">
+            <h3 style="margin-bottom:10px;">خطوات الدفع:</h3>
+            <ul class="steps">
+                <li>1- افتح تطبيق BaridiMob</li>
+                <li>2- اختر: حوالة → نحو حساب بريدي</li>
+                <li>3- أدخل رقم RIP أعلاه</li>
+                <li>4- أدخل المبلغ حسب مدة الاشتراك</li>
+                <li>5- أكمل عملية الدفع</li>
+                <li>6- التقط Screenshot للوصل</li>
+            </ul>
+        </div>
+
+        <!-- رفع الوصل -->
+        <div class="box">
+            <label>ارفع وصل الدفع:</label>
+            <input type="file" accept="image/*" id="proof">
+        </div>
+
+        <!-- زر إرسال -->
+        <button class="send-btn" onclick="goThankYou()">إرسال الوصل</button>
+
+    </div>
+
+</body>
+</html>
